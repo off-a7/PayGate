@@ -4,6 +4,27 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+The Paymob provider, in preview: built from Paymob's docs and checked in Paymob's Egyptian sandbox with a card. The checks covered create, both callbacks, lookups, partial and full refunds, and a void. Wallets, kiosk, BNPL and declines are not recorded yet.
+
+### Added
+- `PayGate.Paymob` settings: `AddPaymob(configure, accountName)` registers a Paymob account with `PaymobAccountOptions`:
+  - the Secret, Public and API keys and the HMAC secret
+  - `Region` (Egypt, Saudi Arabia, UAE, Oman)
+  - `IntegrationIds` per payment method
+  - `IntentionLifetime`
+
+  They are checked when the app starts: every key and at least one integration id must be set, and a `_test_` or `_live_` key must match the environment.
+- `PayGate.Paymob` payments:
+  - Create makes an intention and returns a redirect to Unified Checkout, or a `ClientSdkAction` for Paymob's Pixel or mobile SDK (`PaymobPaymentOptions.UseClientSdk`).
+  - Create needs the customer's name, email and phone, and the error names each missing field. Line items must add up to the amount; one is built when there are none.
+  - Lookups by order id or merchant reference go through the transaction inquiry and map Paymob's flags to a status. `PaymobPaymentData` holds the order and transaction ids.
+  - Partial and repeated refunds, and voids through `IPaymentCancelFeature`. Each is read back from Paymob afterwards, because a 200 doesn't prove it went through. Kiosk and BNPL payments are refused, because Paymob's API can't refund them.
+  - The Bearer token for the legacy API is cached per account and refreshed by one caller at a time.
+- `PayGate.Paymob` callbacks: the processed (POST) and response (GET) callbacks are checked against the HMAC-SHA512 in the `hmac` query parameter. Child transactions become refund, void and capture events. `ConfirmWithProvider` is on by default, because Paymob doesn't sign whether a child is a refund or a void. The signature scheme matched Paymob's real callbacks; **how `null` is written into it is still provisional**, because no recorded signed field was `null`.
+- `PayGate.Paymob` reads Paymob's times, which carry no offset, as the region's local time (Cairo for Egypt). An Egyptian `created_at` of 23:32 is 21:32 UTC.
+- `PayGate.Testing`: `PaymobCallbackBuilder` builds signed Paymob callbacks and returns.
+- The conformance suite has two hooks, `Complete` and `ExpectedRawStatus`, for providers that need a customer or have no status text.
+
 ## [0.3.0-preview] - 2026-11-24
 
 The Kashier provider: payments, lookups, refunds, voids, webhooks and redirects, checked end to end on Kashier's sandbox. Kashier payouts are not included yet.
