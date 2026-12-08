@@ -1,0 +1,6 @@
+{
+  "status": 400,
+  "response": {
+    "detail": "Integration ID 999 is not valid for this merchant"
+  }
+}

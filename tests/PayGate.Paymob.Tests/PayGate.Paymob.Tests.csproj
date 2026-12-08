@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PayGate.Paymob\PayGate.Paymob.csproj" />
+    <ProjectReference Include="..\PayGate.Conformance\PayGate.Conformance.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Hand-written from Paymob's documentation and signed with a dummy secret (see tests/fixtures/paymob/README.md). -->
+    <None Include="..\fixtures\paymob\**\*.json" LinkBase="fixtures\paymob" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

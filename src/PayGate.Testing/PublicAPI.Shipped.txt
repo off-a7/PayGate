@@ -95,3 +95,68 @@ override PayGate.Testing.KashierWebhook.ToString() -> string!
 static PayGate.Testing.KashierWebhook.operator !=(PayGate.Testing.KashierWebhook? left, PayGate.Testing.KashierWebhook? right) -> bool
 static PayGate.Testing.KashierWebhook.operator ==(PayGate.Testing.KashierWebhook? left, PayGate.Testing.KashierWebhook? right) -> bool
 static PayGate.Testing.KashierWebhookBuilder.Tampered(PayGate.Webhooks.WebhookRequest! webhook) -> PayGate.Webhooks.WebhookRequest!
+PayGate.Testing.PaymobCallbackBuilder
+PayGate.Testing.PaymobCallbackBuilder.Account.get -> PayGate.PaymentAccount
+PayGate.Testing.PaymobCallbackBuilder.Build(PayGate.Testing.PaymobTransactionCallback! callback) -> PayGate.Webhooks.WebhookRequest!
+PayGate.Testing.PaymobCallbackBuilder.Declined(long orderId, string! merchantReference, PayGate.Money amount) -> PayGate.Webhooks.WebhookRequest!
+PayGate.Testing.PaymobCallbackBuilder.Paid(long orderId, string! merchantReference, PayGate.Money amount) -> PayGate.Webhooks.WebhookRequest!
+PayGate.Testing.PaymobCallbackBuilder.PaymobCallbackBuilder(string! hmacSecret, string! accountName = "default", System.TimeProvider? timeProvider = null) -> void
+PayGate.Testing.PaymobCallbackBuilder.Pending(long orderId, string! merchantReference, PayGate.Money amount) -> PayGate.Webhooks.WebhookRequest!
+PayGate.Testing.PaymobCallbackBuilder.Refunded(long orderId, string! merchantReference, PayGate.Money refundAmount) -> PayGate.Webhooks.WebhookRequest!
+PayGate.Testing.PaymobCallbackBuilder.ResponseCallback(PayGate.Testing.PaymobTransactionCallback! callback) -> PayGate.Webhooks.WebhookRequest!
+PayGate.Testing.PaymobCallbackBuilder.Return(PayGate.Testing.PaymobTransactionCallback! callback) -> PayGate.Webhooks.ReturnCallbackRequest!
+PayGate.Testing.PaymobCallbackBuilder.Voided(long orderId, string! merchantReference, PayGate.Money amount) -> PayGate.Webhooks.WebhookRequest!
+PayGate.Testing.PaymobTransactionCallback
+PayGate.Testing.PaymobTransactionCallback.<Clone>$() -> PayGate.Testing.PaymobTransactionCallback!
+PayGate.Testing.PaymobTransactionCallback.Amount.get -> PayGate.Money
+PayGate.Testing.PaymobTransactionCallback.Amount.init -> void
+PayGate.Testing.PaymobTransactionCallback.Equals(PayGate.Testing.PaymobTransactionCallback? other) -> bool
+PayGate.Testing.PaymobTransactionCallback.ErrorOccured.get -> bool
+PayGate.Testing.PaymobTransactionCallback.ErrorOccured.init -> void
+PayGate.Testing.PaymobTransactionCallback.IntegrationId.get -> int
+PayGate.Testing.PaymobTransactionCallback.IntegrationId.init -> void
+PayGate.Testing.PaymobTransactionCallback.Is3DSecure.get -> bool
+PayGate.Testing.PaymobTransactionCallback.Is3DSecure.init -> void
+PayGate.Testing.PaymobTransactionCallback.IsAuth.get -> bool
+PayGate.Testing.PaymobTransactionCallback.IsAuth.init -> void
+PayGate.Testing.PaymobTransactionCallback.IsCapture.get -> bool
+PayGate.Testing.PaymobTransactionCallback.IsCapture.init -> void
+PayGate.Testing.PaymobTransactionCallback.IsPending.get -> bool
+PayGate.Testing.PaymobTransactionCallback.IsPending.init -> void
+PayGate.Testing.PaymobTransactionCallback.IsRefund.get -> bool
+PayGate.Testing.PaymobTransactionCallback.IsRefund.init -> void
+PayGate.Testing.PaymobTransactionCallback.IsRefunded.get -> bool
+PayGate.Testing.PaymobTransactionCallback.IsRefunded.init -> void
+PayGate.Testing.PaymobTransactionCallback.IsVoid.get -> bool
+PayGate.Testing.PaymobTransactionCallback.IsVoid.init -> void
+PayGate.Testing.PaymobTransactionCallback.IsVoided.get -> bool
+PayGate.Testing.PaymobTransactionCallback.IsVoided.init -> void
+PayGate.Testing.PaymobTransactionCallback.MerchantReference.get -> string!
+PayGate.Testing.PaymobTransactionCallback.MerchantReference.init -> void
+PayGate.Testing.PaymobTransactionCallback.Metadata.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+PayGate.Testing.PaymobTransactionCallback.Metadata.init -> void
+PayGate.Testing.PaymobTransactionCallback.OccurredAt.get -> System.DateTimeOffset?
+PayGate.Testing.PaymobTransactionCallback.OccurredAt.init -> void
+PayGate.Testing.PaymobTransactionCallback.OrderId.get -> long
+PayGate.Testing.PaymobTransactionCallback.OrderId.init -> void
+PayGate.Testing.PaymobTransactionCallback.Pan.get -> string?
+PayGate.Testing.PaymobTransactionCallback.Pan.init -> void
+PayGate.Testing.PaymobTransactionCallback.ParentTransactionId.get -> long?
+PayGate.Testing.PaymobTransactionCallback.ParentTransactionId.init -> void
+PayGate.Testing.PaymobTransactionCallback.PaymobTransactionCallback() -> void
+PayGate.Testing.PaymobTransactionCallback.RefundedAmount.get -> PayGate.Money?
+PayGate.Testing.PaymobTransactionCallback.RefundedAmount.init -> void
+PayGate.Testing.PaymobTransactionCallback.SourceSubType.get -> string?
+PayGate.Testing.PaymobTransactionCallback.SourceSubType.init -> void
+PayGate.Testing.PaymobTransactionCallback.SourceType.get -> string?
+PayGate.Testing.PaymobTransactionCallback.SourceType.init -> void
+PayGate.Testing.PaymobTransactionCallback.Success.get -> bool
+PayGate.Testing.PaymobTransactionCallback.Success.init -> void
+PayGate.Testing.PaymobTransactionCallback.TransactionId.get -> long?
+PayGate.Testing.PaymobTransactionCallback.TransactionId.init -> void
+override PayGate.Testing.PaymobTransactionCallback.Equals(object? obj) -> bool
+override PayGate.Testing.PaymobTransactionCallback.GetHashCode() -> int
+override PayGate.Testing.PaymobTransactionCallback.ToString() -> string!
+static PayGate.Testing.PaymobCallbackBuilder.Tampered(PayGate.Webhooks.WebhookRequest! webhook) -> PayGate.Webhooks.WebhookRequest!
+static PayGate.Testing.PaymobTransactionCallback.operator !=(PayGate.Testing.PaymobTransactionCallback? left, PayGate.Testing.PaymobTransactionCallback? right) -> bool
+static PayGate.Testing.PaymobTransactionCallback.operator ==(PayGate.Testing.PaymobTransactionCallback? left, PayGate.Testing.PaymobTransactionCallback? right) -> bool

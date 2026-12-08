@@ -1,12 +1,12 @@
 # PayGate
 
-A set of NuGet packages that give .NET applications **one consistent API** for payment gateways (Kashier first, then Paymob, Fawry and Stripe), covering payment creation, status lookup, refunds and webhooks.
+A set of NuGet packages that give .NET applications **one consistent API** for payment gateways (Kashier and Paymob, then Fawry and Stripe), covering payment creation, status lookup, refunds and webhooks.
 
 PayGate is a library, not a service:
 - **Your application keeps ownership** of its database, payment records, orders, invoices, subscriptions, credentials and business rules.
 - There is no central payment database and nothing extra to run.
 
-> **Status: pre-release.** All five packages have an API, which may still change before 1.0. `PayGate.Kashier` covers payments, lookups, refunds, voids, webhooks and redirects; Kashier payouts come later. See the [changelog](CHANGELOG.md).
+> **Status: pre-release.** All six packages have an API, which may still change before 1.0. `PayGate.Kashier` covers payments, lookups, refunds, voids, webhooks and redirects; Kashier payouts come later. `PayGate.Paymob` covers the same, checked in Paymob's Egyptian sandbox with cards. See the [changelog](CHANGELOG.md).
 
 ## Packages
 
@@ -16,9 +16,10 @@ PayGate is a library, not a service:
 | `PayGate` | Core: DI builder, gateway resolution, HTTP pipeline, crypto and formatting helpers, webhook processing |
 | `PayGate.AspNetCore` | Webhook endpoints for minimal APIs and MVC controllers |
 | `PayGate.Kashier` | Kashier provider ([setup](docs/providers/kashier.md)); Kashier payouts come later |
+| `PayGate.Paymob` | Paymob provider ([setup](docs/providers/paymob.md)); preview, checked in Paymob's Egyptian sandbox with cards |
 | `PayGate.Testing` | Fake gateway and signed webhook builders for application tests |
 
-Paymob, Fawry and Stripe packages follow in 1.x releases.
+Fawry and Stripe packages follow in 1.x releases.
 
 Requirements: **.NET 10** (`net10.0`).
 

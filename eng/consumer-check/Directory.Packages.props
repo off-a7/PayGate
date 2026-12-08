@@ -10,6 +10,7 @@
     <PackageVersion Include="PayGate" Version="$(PayGateVersion)" />
     <PackageVersion Include="PayGate.AspNetCore" Version="$(PayGateVersion)" />
     <PackageVersion Include="PayGate.Kashier" Version="$(PayGateVersion)" />
+    <PackageVersion Include="PayGate.Paymob" Version="$(PayGateVersion)" />
     <PackageVersion Include="PayGate.Testing" Version="$(PayGateVersion)" />
   </ItemGroup>
 

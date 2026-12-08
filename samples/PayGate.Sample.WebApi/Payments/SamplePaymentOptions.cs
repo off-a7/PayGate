@@ -6,7 +6,7 @@ public sealed class SamplePaymentOptions
     public const string SectionName = "Payments";
 
     /// <summary>
-    /// The PayGate account checkouts go to: <c>fake</c> now, <c>kashier</c> in Phase 3. Changing it is the
+    /// The PayGate account checkouts go to: <c>fake</c>, <c>kashier</c> or <c>paymob</c>. Changing it is the
     /// only change the app needs to switch provider.
     /// </summary>
     public string Account { get; set; } = "fake";

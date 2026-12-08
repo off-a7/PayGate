@@ -192,6 +192,12 @@
           "PayGate": "[1.0.0, )"
         }
       },
+      "paygate.paymob": {
+        "type": "Project",
+        "dependencies": {
+          "PayGate": "[1.0.0, )"
+        }
+      },
       "paygate.testing": {
         "type": "Project",
         "dependencies": {

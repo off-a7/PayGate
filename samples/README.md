@@ -2,7 +2,7 @@
 
 ## PayGate.Sample.WebApi
 
-A small shop API that takes payments through PayGate. It runs on the **fake gateway** by default, and on the Kashier sandbox by changing configuration. It shows the part every app has to write itself: its own tables, deduping webhooks, checking amounts, fulfilling once, refunds and reconciliation.
+A small shop API that takes payments through PayGate. It runs on the **fake gateway** by default, and on the Kashier or Paymob sandbox by changing configuration. It shows the part every app has to write itself: its own tables, deduping webhooks, checking amounts, fulfilling once, refunds and reconciliation.
 
 ### Run it
 
@@ -51,6 +51,24 @@ dotnet run
 
 Checkout then answers with Kashier's payment page. Kashier sends the webhook to `/webhooks/kashier` and the customer back to `/payments/return`. The `/dev/fake` endpoints are not mapped, and refunds go to Kashier.
 
+### Run it on the Paymob sandbox
+
+With `Payments:Account` set to `paymob`, the app takes payments through Paymob's Unified Checkout. Paymob's callbacks need a public HTTPS address too. Each payment method is an integration with its own id, listed in the Paymob dashboard under Developers → Payment integrations.
+
+```powershell
+cd samples/PayGate.Sample.WebApi
+dotnet user-secrets set "Payments:Paymob:SecretKey" "egy_sk_test_..."
+dotnet user-secrets set "Payments:Paymob:PublicKey" "egy_pk_test_..."
+dotnet user-secrets set "Payments:Paymob:ApiKey" "..."
+dotnet user-secrets set "Payments:Paymob:HmacSecret" "..."
+dotnet user-secrets set "Payments:Paymob:IntegrationIds:Card" "<card integration id>"
+dotnet user-secrets set "Payments:Account" "paymob"
+dotnet user-secrets set "Payments:PublicBaseUrl" "https://<your-tunnel>/"
+dotnet run
+```
+
+Paymob needs the customer's name, email and phone, so send them with the checkout: `{ "customer": { "name": "...", "email": "...", "phone": "+2010..." } }`. Without them, checkout answers 400 and names the missing field. Callbacks arrive at `/webhooks/paymob`.
+
 ### Endpoints
 
 | Endpoint | What it does |
@@ -82,7 +100,7 @@ Every status the app learns (webhook, return page, refund, reconciliation) goes 
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `Payments:Account` | `fake` | The PayGate account checkouts use: `fake` or `kashier` |
+| `Payments:Account` | `fake` | The PayGate account checkouts use: `fake`, `kashier` or `paymob` |
 | `Payments:PublicBaseUrl` | `http://localhost:5080/` | Base of the return and webhook URLs. Use your tunnel's address to receive real webhooks |
 | `Payments:ConfirmWithProvider` | `true` | Ask the provider about each webhook's payment before handling it |
 | `Payments:AllowedReturnUrls` | empty | Absolute addresses `next` may point to, besides local paths |

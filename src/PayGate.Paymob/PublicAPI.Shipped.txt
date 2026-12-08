@@ -1,0 +1,87 @@
+#nullable enable
+PayGate.Paymob.PaymobAccountOptions
+PayGate.Paymob.PaymobAccountOptions.ApiKey.get -> string!
+PayGate.Paymob.PaymobAccountOptions.ApiKey.set -> void
+PayGate.Paymob.PaymobAccountOptions.HmacSecret.get -> string!
+PayGate.Paymob.PaymobAccountOptions.HmacSecret.set -> void
+PayGate.Paymob.PaymobAccountOptions.IntegrationIds.get -> System.Collections.Generic.IDictionary<PayGate.PaymentMethodType, int>!
+PayGate.Paymob.PaymobAccountOptions.IntentionLifetime.get -> System.TimeSpan
+PayGate.Paymob.PaymobAccountOptions.IntentionLifetime.set -> void
+PayGate.Paymob.PaymobAccountOptions.PaymobAccountOptions() -> void
+PayGate.Paymob.PaymobAccountOptions.PublicKey.get -> string!
+PayGate.Paymob.PaymobAccountOptions.PublicKey.set -> void
+PayGate.Paymob.PaymobAccountOptions.Region.get -> PayGate.Paymob.PaymobRegion
+PayGate.Paymob.PaymobAccountOptions.Region.set -> void
+PayGate.Paymob.PaymobAccountOptions.SecretKey.get -> string!
+PayGate.Paymob.PaymobAccountOptions.SecretKey.set -> void
+PayGate.Paymob.PaymobBillingAddress
+PayGate.Paymob.PaymobBillingAddress.<Clone>$() -> PayGate.Paymob.PaymobBillingAddress!
+PayGate.Paymob.PaymobBillingAddress.Apartment.get -> string?
+PayGate.Paymob.PaymobBillingAddress.Apartment.init -> void
+PayGate.Paymob.PaymobBillingAddress.Building.get -> string?
+PayGate.Paymob.PaymobBillingAddress.Building.init -> void
+PayGate.Paymob.PaymobBillingAddress.City.get -> string?
+PayGate.Paymob.PaymobBillingAddress.City.init -> void
+PayGate.Paymob.PaymobBillingAddress.Country.get -> string?
+PayGate.Paymob.PaymobBillingAddress.Country.init -> void
+PayGate.Paymob.PaymobBillingAddress.Equals(PayGate.Paymob.PaymobBillingAddress? other) -> bool
+PayGate.Paymob.PaymobBillingAddress.Floor.get -> string?
+PayGate.Paymob.PaymobBillingAddress.Floor.init -> void
+PayGate.Paymob.PaymobBillingAddress.PaymobBillingAddress() -> void
+PayGate.Paymob.PaymobBillingAddress.PostalCode.get -> string?
+PayGate.Paymob.PaymobBillingAddress.PostalCode.init -> void
+PayGate.Paymob.PaymobBillingAddress.State.get -> string?
+PayGate.Paymob.PaymobBillingAddress.State.init -> void
+PayGate.Paymob.PaymobBillingAddress.Street.get -> string?
+PayGate.Paymob.PaymobBillingAddress.Street.init -> void
+PayGate.Paymob.PaymobPayGateBuilderExtensions
+PayGate.Paymob.PaymobPaymentData
+PayGate.Paymob.PaymobPaymentData.<Clone>$() -> PayGate.Paymob.PaymobPaymentData!
+PayGate.Paymob.PaymobPaymentData.Equals(PayGate.Paymob.PaymobPaymentData? other) -> bool
+PayGate.Paymob.PaymobPaymentData.IntegrationId.get -> long?
+PayGate.Paymob.PaymobPaymentData.IntegrationId.init -> void
+PayGate.Paymob.PaymobPaymentData.Is3DSecure.get -> bool?
+PayGate.Paymob.PaymobPaymentData.Is3DSecure.init -> void
+PayGate.Paymob.PaymobPaymentData.OrderId.get -> long
+PayGate.Paymob.PaymobPaymentData.OrderId.init -> void
+PayGate.Paymob.PaymobPaymentData.PaymobPaymentData() -> void
+PayGate.Paymob.PaymobPaymentData.ResponseCode.get -> string?
+PayGate.Paymob.PaymobPaymentData.ResponseCode.init -> void
+PayGate.Paymob.PaymobPaymentData.SourceType.get -> string?
+PayGate.Paymob.PaymobPaymentData.SourceType.init -> void
+PayGate.Paymob.PaymobPaymentData.TransactionId.get -> long?
+PayGate.Paymob.PaymobPaymentData.TransactionId.init -> void
+PayGate.Paymob.PaymobPaymentOptions
+PayGate.Paymob.PaymobPaymentOptions.BillingAddress.get -> PayGate.Paymob.PaymobBillingAddress?
+PayGate.Paymob.PaymobPaymentOptions.BillingAddress.init -> void
+PayGate.Paymob.PaymobPaymentOptions.Equals(PayGate.Paymob.PaymobPaymentOptions? other) -> bool
+PayGate.Paymob.PaymobPaymentOptions.IntegrationIds.get -> System.Collections.Generic.IReadOnlyList<int>?
+PayGate.Paymob.PaymobPaymentOptions.IntegrationIds.init -> void
+PayGate.Paymob.PaymobPaymentOptions.PaymobPaymentOptions() -> void
+PayGate.Paymob.PaymobPaymentOptions.UseClientSdk.get -> bool
+PayGate.Paymob.PaymobPaymentOptions.UseClientSdk.init -> void
+PayGate.Paymob.PaymobRegion
+PayGate.Paymob.PaymobRegion.Egypt = 0 -> PayGate.Paymob.PaymobRegion
+PayGate.Paymob.PaymobRegion.Oman = 3 -> PayGate.Paymob.PaymobRegion
+PayGate.Paymob.PaymobRegion.SaudiArabia = 1 -> PayGate.Paymob.PaymobRegion
+PayGate.Paymob.PaymobRegion.UnitedArabEmirates = 2 -> PayGate.Paymob.PaymobRegion
+override PayGate.Paymob.PaymobBillingAddress.Equals(object? obj) -> bool
+override PayGate.Paymob.PaymobBillingAddress.GetHashCode() -> int
+override PayGate.Paymob.PaymobBillingAddress.ToString() -> string!
+override PayGate.Paymob.PaymobPaymentData.Equals(object? obj) -> bool
+override PayGate.Paymob.PaymobPaymentData.GetHashCode() -> int
+override PayGate.Paymob.PaymobPaymentData.ToString() -> string!
+override PayGate.Paymob.PaymobPaymentOptions.<Clone>$() -> PayGate.Paymob.PaymobPaymentOptions!
+override PayGate.Paymob.PaymobPaymentOptions.Equals(object? obj) -> bool
+override PayGate.Paymob.PaymobPaymentOptions.GetHashCode() -> int
+override PayGate.Paymob.PaymobPaymentOptions.Provider.get -> PayGate.PaymentProviderId
+override PayGate.Paymob.PaymobPaymentOptions.ToString() -> string!
+override sealed PayGate.Paymob.PaymobPaymentOptions.Equals(PayGate.ProviderPaymentOptions? other) -> bool
+static PayGate.Paymob.PaymobAccountOptions.GetBaseUrl(PayGate.Paymob.PaymobRegion region) -> System.Uri!
+static PayGate.Paymob.PaymobBillingAddress.operator !=(PayGate.Paymob.PaymobBillingAddress? left, PayGate.Paymob.PaymobBillingAddress? right) -> bool
+static PayGate.Paymob.PaymobBillingAddress.operator ==(PayGate.Paymob.PaymobBillingAddress? left, PayGate.Paymob.PaymobBillingAddress? right) -> bool
+static PayGate.Paymob.PaymobPayGateBuilderExtensions.AddPaymob(this PayGate.PayGateBuilder! builder, System.Action<PayGate.Paymob.PaymobAccountOptions!>! configure, string! accountName = "default") -> PayGate.PayGateBuilder!
+static PayGate.Paymob.PaymobPaymentData.operator !=(PayGate.Paymob.PaymobPaymentData? left, PayGate.Paymob.PaymobPaymentData? right) -> bool
+static PayGate.Paymob.PaymobPaymentData.operator ==(PayGate.Paymob.PaymobPaymentData? left, PayGate.Paymob.PaymobPaymentData? right) -> bool
+static PayGate.Paymob.PaymobPaymentOptions.operator !=(PayGate.Paymob.PaymobPaymentOptions? left, PayGate.Paymob.PaymobPaymentOptions? right) -> bool
+static PayGate.Paymob.PaymobPaymentOptions.operator ==(PayGate.Paymob.PaymobPaymentOptions? left, PayGate.Paymob.PaymobPaymentOptions? right) -> bool

@@ -1,0 +1,52 @@
+{
+  "status": 201,
+  "response": {
+    "payment_keys": [
+      {
+        "integration": 4123456,
+        "key": "ZXlKMGVYQWlPaUpLVjFRaUxDSmhiR2NpT2lKSVV6VXhNaUo5.fixture",
+        "gateway_type": "VPC",
+        "iframe_id": null
+      }
+    ],
+    "id": "pi_test_7d2f0c1b9e4a4f53a1c2b3d4e5f6a7b8",
+    "intention_detail": {
+      "amount": 10000,
+      "items": [
+        {
+          "name": "Mug",
+          "amount": 5000,
+          "description": "Mug",
+          "quantity": 2
+        }
+      ],
+      "currency": "EGP"
+    },
+    "client_secret": "egy_csk_test_4c1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b",
+    "payment_methods": [
+      {
+        "integration_id": 4123456,
+        "alias": null,
+        "name": null,
+        "method_type": "card",
+        "currency": "EGP",
+        "live": false,
+        "use_cvc_with_moto": false
+      }
+    ],
+    "special_reference": "ORD-42-R1",
+    "extras": {
+      "creation_extras": {
+        "orderId": "42"
+      },
+      "confirmation_extras": null
+    },
+    "confirmed": false,
+    "status": "intended",
+    "created": "2026-11-24T10:58:02.091273",
+    "card_detail": null,
+    "object": "paymentintention",
+    "intention_order_id": 217503754,
+    "redirection_url": "https://shop.example/payments/return"
+  }
+}

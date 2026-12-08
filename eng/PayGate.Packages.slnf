@@ -6,6 +6,7 @@
       "src/PayGate/PayGate.csproj",
       "src/PayGate.AspNetCore/PayGate.AspNetCore.csproj",
       "src/PayGate.Kashier/PayGate.Kashier.csproj",
+      "src/PayGate.Paymob/PayGate.Paymob.csproj",
       "src/PayGate.Testing/PayGate.Testing.csproj"
     ]
   }

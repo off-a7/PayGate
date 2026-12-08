@@ -1,0 +1,10 @@
+{
+  "status": 400,
+  "response": {
+    "billing_data": {
+      "phone_number": [
+        "This field is required."
+      ]
+    }
+  }
+}

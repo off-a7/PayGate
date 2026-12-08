@@ -6,9 +6,12 @@ public sealed record CreateOrderRequest(string Description, decimal Amount, stri
 
 /// <summary>
 /// <paramref name="Next"/> is where the customer goes after the return page: a local path such as
-/// <c>/orders/1</c>, or an address under <c>Payments:AllowedReturnUrls</c>.
+/// <c>/orders/1</c>, or an address under <c>Payments:AllowedReturnUrls</c>. <paramref name="Customer"/> is passed to the
+/// provider: Paymob refuses a payment without the customer's name, email and phone.
 /// </summary>
-public sealed record CheckoutRequest(string? Next);
+public sealed record CheckoutRequest(string? Next, CheckoutCustomer? Customer = null);
+
+public sealed record CheckoutCustomer(string? Name, string? Email, string? Phone);
 
 /// <summary>Leave <paramref name="Amount"/> out to refund everything that is left.</summary>
 public sealed record RefundOrderRequest(decimal? Amount, string? Reason);

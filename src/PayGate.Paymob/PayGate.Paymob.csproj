@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Paymob provider for PayGate: Intention API payments through Unified Checkout or the Pixel SDK, status lookup, refunds and voids, and HMAC-verified callbacks.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PayGate\PayGate.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The transport and Paymob's wire types stay internal; their tests replay Paymob's documented traffic. -->
+    <InternalsVisibleTo Include="PayGate.Paymob.Tests" />
+  </ItemGroup>
+
+</Project>
