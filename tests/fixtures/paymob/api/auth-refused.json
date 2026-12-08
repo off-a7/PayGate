@@ -1,0 +1,6 @@
+{
+  "status": 403,
+  "response": {
+    "detail": "Incorrect authentication credentials."
+  }
+}

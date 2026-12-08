@@ -1,0 +1,62 @@
+{
+  "status": 200,
+  "response": {
+    "id": 192036465,
+    "pending": false,
+    "amount_cents": 10000,
+    "success": true,
+    "is_auth": false,
+    "is_capture": false,
+    "is_standalone_payment": true,
+    "is_voided": false,
+    "is_refunded": true,
+    "is_3d_secure": true,
+    "integration_id": 4123456,
+    "profile_id": 164295,
+    "has_parent_transaction": false,
+    "parent_transaction": null,
+    "is_refund": false,
+    "is_void": false,
+    "refunded_amount_cents": 2500,
+    "captured_amount": 0,
+    "order": {
+      "id": 217503754,
+      "created_at": "2026-11-24T10:58:02.112305",
+      "delivery_needed": false,
+      "merchant_order_id": "ORD-42-R1",
+      "amount_cents": 10000,
+      "currency": "EGP",
+      "payment_status": "PAID",
+      "shipping_data": {
+        "first_name": "Mona",
+        "last_name": "Adel",
+        "email": "mona@example.com",
+        "phone_number": "+201001234567"
+      }
+    },
+    "created_at": "2026-11-24T11:00:31.582913",
+    "currency": "EGP",
+    "source_data": {
+      "pan": "2346",
+      "type": "card",
+      "tenure": null,
+      "sub_type": "MasterCard"
+    },
+    "error_occured": false,
+    "owner": 302852,
+    "data": {
+      "message": "Approved",
+      "txn_response_code": "APPROVED",
+      "acq_response_code": "00",
+      "klass": "VPCPayment"
+    },
+    "payment_key_claims": {
+      "extra": {
+        "orderId": "42"
+      },
+      "billing_data": {
+        "email": "mona@example.com"
+      }
+    }
+  }
+}

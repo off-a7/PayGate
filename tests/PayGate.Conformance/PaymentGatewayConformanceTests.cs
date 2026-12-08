@@ -46,6 +46,22 @@ public abstract class PaymentGatewayConformanceTests
     /// <returns>A task that completes when the refunds have settled.</returns>
     protected virtual Task SettleRefundsAsync(PaymentSession session) => Task.CompletedTask;
 
+    /// <summary>
+    /// Adds what the provider needs to every test payment's request, such as the customer's contact details Paymob requires.
+    /// The suite's own reference, amount and return URL must be kept.
+    /// </summary>
+    /// <param name="request">The suite's request.</param>
+    /// <returns>The request to send.</returns>
+    protected virtual CreatePaymentRequest Complete(CreatePaymentRequest request) => request;
+
+    /// <summary>
+    /// The raw status a payment reports after <see cref="MakeStatusUnknownAsync"/>. Defaults to the raw status given, for
+    /// providers with a status field; a provider whose status is a set of flags (Paymob) reports its own spelling of them.
+    /// </summary>
+    /// <param name="rawStatus">The status given to <see cref="MakeStatusUnknownAsync"/>.</param>
+    /// <returns>The expected <see cref="PaymentDetails.RawStatus"/>.</returns>
+    protected virtual string ExpectedRawStatus(string rawStatus) => rawStatus;
+
     /// <summary>Changes a signed webhook so that its signature no longer matches. Override when the provider signs something other than the body.</summary>
     /// <param name="webhook">The webhook.</param>
     /// <returns>The tampered webhook.</returns>
@@ -169,7 +185,7 @@ public abstract class PaymentGatewayConformanceTests
         var details = await GetAsync(session);
 
         Assert.Equal(PaymentStatus.Unknown, details.Status);
-        Assert.Equal("SOMETHING_NEW", details.RawStatus);
+        Assert.Equal(ExpectedRawStatus("SOMETHING_NEW"), details.RawStatus);
     }
 
     [Fact]
@@ -250,13 +266,13 @@ public abstract class PaymentGatewayConformanceTests
 
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
-    private CreatePaymentRequest Request() => new()
+    private CreatePaymentRequest Request() => Complete(new()
     {
         MerchantReference = $"conformance-{Guid.NewGuid():N}",
         Amount = PaymentAmount,
         Description = "Conformance test",
         ReturnUrl = new Uri("https://shop.example/payments/return"),
-    };
+    });
 
     private async Task<PaymentSession> CreateAsync(CreatePaymentRequest? request = null)
     {

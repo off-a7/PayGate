@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "response": {
+    "id": 217503754,
+    "created_at": "2026-11-24T10:58:02.112305",
+    "merchant_order_id": "ORD-42-R1",
+    "amount_cents": 10000,
+    "currency": "EGP",
+    "payment_status": "UNPAID",
+    "items": []
+  }
+}

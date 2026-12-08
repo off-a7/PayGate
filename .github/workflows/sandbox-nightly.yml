@@ -39,6 +39,11 @@ jobs:
           KASHIER_SECRET_KEY: ${{ secrets.KASHIER_SECRET_KEY }}
           KASHIER_PAYMENT_API_KEY: ${{ secrets.KASHIER_PAYMENT_API_KEY }}
           KASHIER_TRANSFER_API_KEY: ${{ secrets.KASHIER_TRANSFER_API_KEY }}
+          PAYMOB_SECRET_KEY: ${{ secrets.PAYMOB_SECRET_KEY }}
+          PAYMOB_PUBLIC_KEY: ${{ secrets.PAYMOB_PUBLIC_KEY }}
+          PAYMOB_API_KEY: ${{ secrets.PAYMOB_API_KEY }}
+          PAYMOB_HMAC_SECRET: ${{ secrets.PAYMOB_HMAC_SECRET }}
+          PAYMOB_CARD_INTEGRATION_ID: ${{ secrets.PAYMOB_CARD_INTEGRATION_ID }}
         run: >
           dotnet test --project tests/PayGate.SandboxTests -c Release --no-build
           --filter-trait "Category=Sandbox"
