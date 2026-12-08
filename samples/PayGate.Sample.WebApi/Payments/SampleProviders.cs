@@ -1,6 +1,7 @@
 ﻿namespace PayGate.Sample.WebApi.Payments;
 
 using PayGate.Kashier;
+using PayGate.Paymob;
 using PayGate.Testing;
 
 /// <summary>Registers the provider named by <c>Payments:Account</c>. The rest of the app does not know which one it is.</summary>
@@ -23,6 +24,12 @@ public static class SampleProviders
             return paygate.AddKashier(options => configuration.GetSection("Payments:Kashier").Bind(options), account.Name);
         }
 
-        throw new InvalidOperationException($"The sample cannot use provider '{account.Provider}'. Set Payments:Account to 'fake' or 'kashier'.");
+        if (account.Provider == PaymentProviderId.Paymob)
+        {
+            // Payments:Paymob holds the region, environment and integration ids; the keys come from user secrets or the environment.
+            return paygate.AddPaymob(options => configuration.GetSection("Payments:Paymob").Bind(options), account.Name);
+        }
+
+        throw new InvalidOperationException($"The sample cannot use provider '{account.Provider}'. Set Payments:Account to 'fake', 'kashier' or 'paymob'.");
     }
 }

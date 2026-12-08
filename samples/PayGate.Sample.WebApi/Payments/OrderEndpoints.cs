@@ -131,6 +131,9 @@ public static class OrderEndpoints
                 MerchantReference = attempt.MerchantReference,
                 Amount = order.Amount,
                 Description = order.Description,
+                Customer = request?.Customer is { } customer
+                    ? new Customer { Name = customer.Name, Email = customer.Email, Phone = customer.Phone }
+                    : null,
                 ReturnUrl = ReturnUrl(settings, attempt.MerchantReference, next),
                 NotificationUrl = gateway.Capabilities.PerRequestNotificationUrl ? WebhookUrl(settings, account) : null,
                 IdempotencyKey = attempt.MerchantReference,
@@ -156,6 +159,12 @@ public static class OrderEndpoints
             attempt.Status = PaymentStatus.Failed;
             attempt.LastError = $"Creating the payment failed with {result.Error.Code}.";
             await db.SaveChangesAsync(cancellationToken);
+            if (result.Error.Code == PaymentErrorCode.Validation)
+            {
+                // Something the customer or the app can fix, such as Paymob's missing phone number: say what.
+                return Results.Problem(statusCode: StatusCodes.Status400BadRequest, title: "The payment request is not valid.", detail: result.Error.Message);
+            }
+
             return Results.Problem(statusCode: StatusCodes.Status502BadGateway, title: "The provider refused the payment.", detail: attempt.LastError);
         }
 

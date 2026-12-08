@@ -685,12 +685,19 @@
           "PayGate": "[1.0.0, )"
         }
       },
+      "paygate.paymob": {
+        "type": "Project",
+        "dependencies": {
+          "PayGate": "[1.0.0, )"
+        }
+      },
       "paygate.sample.webapi": {
         "type": "Project",
         "dependencies": {
           "Microsoft.EntityFrameworkCore.Sqlite": "[10.0.13, )",
           "PayGate.AspNetCore": "[1.0.0, )",
           "PayGate.Kashier": "[1.0.0, )",
+          "PayGate.Paymob": "[1.0.0, )",
           "PayGate.Testing": "[1.0.0, )"
         }
       },

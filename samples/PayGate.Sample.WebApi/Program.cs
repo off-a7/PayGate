@@ -13,7 +13,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOptions<SamplePaymentOptions>()
     .BindConfiguration(SamplePaymentOptions.SectionName)
     .Validate(o => o.PublicBaseUrl.IsAbsoluteUri && o.PublicBaseUrl.AbsolutePath.EndsWith('/'), "Payments:PublicBaseUrl must be absolute and end with '/'.")
-    .Validate(o => PaymentAccount.TryParse(o.Account, out _), "Payments:Account must look like 'fake' or 'kashier:secondary'.")
+    .Validate(o => PaymentAccount.TryParse(o.Account, out _), "Payments:Account must look like 'fake', 'kashier' or 'paymob:secondary'.")
     .ValidateOnStart();
 var settings = builder.Configuration.GetSection(SamplePaymentOptions.SectionName).Get<SamplePaymentOptions>() ?? new SamplePaymentOptions();
 var account = PaymentAccount.Parse(settings.Account);
