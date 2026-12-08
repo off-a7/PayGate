@@ -6,6 +6,7 @@
     <Project Path="src/PayGate.Abstractions/PayGate.Abstractions.csproj" />
     <Project Path="src/PayGate.AspNetCore/PayGate.AspNetCore.csproj" />
     <Project Path="src/PayGate.Kashier/PayGate.Kashier.csproj" />
+    <Project Path="src/PayGate.Paymob/PayGate.Paymob.csproj" />
     <Project Path="src/PayGate.Testing/PayGate.Testing.csproj" />
     <Project Path="src/PayGate/PayGate.csproj" />
   </Folder>
@@ -13,6 +14,7 @@
     <Project Path="tests/PayGate.AspNetCore.Tests/PayGate.AspNetCore.Tests.csproj" />
     <Project Path="tests/PayGate.Conformance/PayGate.Conformance.csproj" />
     <Project Path="tests/PayGate.Kashier.Tests/PayGate.Kashier.Tests.csproj" />
+    <Project Path="tests/PayGate.Paymob.Tests/PayGate.Paymob.Tests.csproj" />
     <Project Path="tests/PayGate.Sample.WebApi.Tests/PayGate.Sample.WebApi.Tests.csproj" />
     <Project Path="tests/PayGate.SandboxTests/PayGate.SandboxTests.csproj" />
     <Project Path="tests/PayGate.Tests/PayGate.Tests.csproj" />
