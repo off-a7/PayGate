@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.4.1-preview] - 2026-12-12
+
+Publishes the Paymob release. The `v0.4.0-preview` tag was put on the 0.3.0-preview commit, so the packages published as 0.4.0-preview hold the 0.3.0-preview code and no `PayGate.Paymob`. Use 0.4.1-preview instead. Its contents are those listed under 0.4.0-preview below.
+
+### Fixed
+- The published packages include `PayGate.Paymob` and the `PaymobCallbackBuilder` in `PayGate.Testing`.
+
 ## [0.4.0-preview] - 2026-12-09
 
 The Paymob provider, in preview: built from Paymob's docs and checked in Paymob's Egyptian sandbox with a card. The checks covered create, both callbacks, lookups, partial and full refunds, and a void. Wallets, kiosk, BNPL and declines are not recorded yet.
@@ -85,7 +92,8 @@ First preview. `PayGate.AspNetCore` and `PayGate.Kashier` are published with the
 - `PayGate` telemetry: an `ActivitySource` and a `Meter` named `PayGate` cover gateway calls and webhook verify and dispatch, for every gateway registered with `AddGateway`. Tags carry the provider, account, operation and outcome only.
 - `PayGate.Testing`: `FakePaymentGateway` for the redirect, client-SDK and pay-later flows with controllable outcomes, `FakeWebhookBuilder` for signed webhooks, and `AddPayGateFake()`, which refuses to start in Production unless allowed.
 
-[Unreleased]: https://github.com/off-a7/PayGate/compare/v0.4.0-preview...HEAD
+[Unreleased]: https://github.com/off-a7/PayGate/compare/v0.4.1-preview...HEAD
+[0.4.1-preview]: https://github.com/off-a7/PayGate/compare/v0.3.0-preview...v0.4.1-preview
 [0.4.0-preview]: https://github.com/off-a7/PayGate/compare/v0.3.0-preview...v0.4.0-preview
 [0.3.0-preview]: https://github.com/off-a7/PayGate/compare/v0.2.0-preview...v0.3.0-preview
 [0.2.0-preview]: https://github.com/off-a7/PayGate/compare/v0.1.0-preview...v0.2.0-preview
